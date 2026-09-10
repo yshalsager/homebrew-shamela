@@ -3,8 +3,7 @@
 Homebrew tap for [Shamela](https://shamela.ws/).
 
 ```sh
-brew tap yshalsager/shamela
-brew install --cask shamela
+brew install --cask yshalsager/shamela/shamela
 ```
 
-Updates are checked daily and proposed as pull requests.
+Updates are checked daily and committed automatically.
