@@ -1,6 +1,6 @@
 cask "shamela" do
-  version "1448.8"
-  sha256 "accf35c0649b693e2f908cb19f6af379d368cd288f23081a79cda2e5445ca09d"
+  version "1448.11"
+  sha256 "71fd7812e64f5eb7727d6717cc9826c5f46f619b7326929bfeb6721bbea15182"
 
   url "https://dev.shamela.ws/downloads/shamela-mac-#{version}.dmg",
       referer:    "https://shamela.ws/page/download",
