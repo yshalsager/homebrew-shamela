@@ -36,10 +36,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          bumps=$(
-            brew livecheck --quiet --casks --json --tap="$TAP_NAME" |
-              jq -r '.[] | select(.version.outdated) | [.cask, .version.latest] | @tsv'
-          )
+          livecheck=$(brew livecheck --casks --json --tap="$TAP_NAME")
+          jq -e 'all(.[]; .status != "error")' <<< "$livecheck" > /dev/null
+          bumps=$(jq -r '.[] | select(.version.outdated) | [.cask, .version.latest] | @tsv' <<< "$livecheck")
           while IFS=$'\t' read -r cask version; do
             [[ -z "$cask" ]] || brew bump-cask-pr --write-only --version="$version" "$cask"
           done <<< "$bumps"

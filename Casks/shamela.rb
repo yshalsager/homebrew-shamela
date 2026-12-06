@@ -17,6 +17,4 @@ cask "shamela" do
   depends_on :macos
 
   app "المكتبة الشاملة.app"
-
-  zap :not_required
 end
